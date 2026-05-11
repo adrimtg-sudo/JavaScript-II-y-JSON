@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumir un JSON con JavaScript II</title>
+</head>
+<body>
+    <h1>Cliente</h1>
+    <form action="procesa.php">
+        <label for="nombre">Nombre: <input type="text" name="nombre" id="nombre"></label><br>
+        <label for="apellidos">Apellidos: <input type="text" name="apellidos" id="apellidos"></label><br>
+        <label for="edad">Edad: <input type="text" name="edad" id="edad"></label><br>
+        <label for="suscrito">Suscrito: <input type="checkbox" name="suscrito" id="suscrito"></label><br>
+        <label for="aficiones">Aficiones: <input type="text" name="aficiones" id="aficiones"></label><br>
+        <label for="calle">Calle: <input type="text" name="calle" id="calle"></label>
+    </form>
+    <script>
+        fetch("miCliente.json")
+            .then(response => response.json())
+            .then(cliente => {
+                document.getElementById("nombre").value = cliente.nombre;
+                document.getElementById("apellidos").value = cliente.apellidos;
+                document.getElementById("edad").value = cliente.edad;
+                document.getElementById("suscrito").value = cliente.suscrito;
+                if (cliente.suscrito) {
+                    document.getElementById("suscrito").setAttribute("checked", "checked");
+                }
+                document.getElementById("aficiones").value = cliente.aficiones;
+                document.getElementById("calle").value = cliente.direccion.calle;
+            });
+    </script>    
+</body>
+</html>

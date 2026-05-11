@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear nuevos elementos del DOM en JavaScript</title>
+</head>
+<body>
+    <h1>lista de jugadores</h1>
+    <button id="boton">Cargar lista</button>
+    <ol id="lista">
+
+    </ol>
+    <script>        
+        document.getElementById("boton").addEventListener("click", cargarLista);
+        function cargarLista () {
+        document.getElementById("lista").innerHTML = "";
+        let jugadores = ["MBappe","Benzema", "Ronaldo", "Zidane", "Cristiano"];
+        for (let i = 0; i < jugadores.length; i++) {
+            let nuevoLi = document.createElement("li");
+            nuevoLi.innerHTML = jugadores[i];
+            nuevoLi.setAttribute("style", "color:purple");
+            document.getElementById("lista").appendChild(nuevoLi)
+        }
+    }
+    </script>
+</body>
+</html>

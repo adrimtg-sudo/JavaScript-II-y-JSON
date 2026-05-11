@@ -1,0 +1,13 @@
+{
+"nombre": "Pepe",
+"apellidos": "López García",
+"edad": 30,
+"suscrito": true,
+"aficiones": ["fútbol", "cine", "viajar"],
+"direccion": {
+    "calle": "Calle Falsa",
+    "numero": 123,
+    "ciudad": "Madrid",
+    "pais": "España"
+    }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: introduccion a POO</title>
+    <script>
+        class Coche {
+            #km;
+
+            constructor(Marca, Modelo, Anio, km) {
+            this.Marca = Marca;
+            this.Modelo = Modelo;
+            this.Anio = Anio;
+            this.#km = km;
+            }
+
+            describir() {
+                alert(`El coche es un ${this.Marca} ${this.Modelo} del ${this.Anio}`);
+            }
+            obtenerKm() {
+                alert(`${this.#km}`)
+            }
+        }
+        class Camion extends Coche {
+            cargar() {
+                alert("Cargando...");
+            }
+        }
+        const camion1 = new Camion ("MAN", "550", 2025, "655k")
+        const coche1 = new Coche ("Toyota", "Corolla", 2020, "220k");
+        function muestraCoche() {
+            alert(coche1.Marca);
+            alert(coche1.Modelo);
+            alert(coche1.Anio);
+        }
+    </script>
+</head>
+<body>
+    <button onclick="muestraCoche()">Corolla</button>
+    <button onclick="coche1.describir()">Mensaje</button>
+    <button onclick="coche1.obtenerKm()">KM</button>
+  <!--<button onclick="console.log(coche1.#km)">Depuracion</button>-->
+    <button onclick="camion1.cargar()">Carga</button>
+</body>
+</html>
